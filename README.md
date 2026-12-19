@@ -2,14 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-The hash-chained, tamper-evident ledger from Kyoudai: append-only SQLite entries where each row's hash covers the previous hash, kind, actor, summary, payload, config hash, model, and timestamp.
+An append-only, hash-chained ledger from Kyoudai, stored in SQLite. Each entry's hash covers the previous hash, kind, actor, summary, payload, config hash, model and timestamp.
 
-- **Commit-before-act**: callers record intents before executing them
-- `append(kind, actor, summary, payload, ...)` → chained entry
-- `verify()` recomputes the whole chain and returns `(ok, checked, broken_at, head_hash)` — tampering, reordering, or payload edits break the chain at the exact sequence
-- HMAC key cutover with legacy tolerance (pre-normalization entries still verify over every other field)
+- commit-before-act: callers record an intent before running the action
+- `append(kind, actor, summary, payload, ...)` adds a chained entry
+- `verify()` recomputes the chain and returns `(ok, checked, broken_at, head_hash)`. Edits, reordering or payload changes break the chain at the sequence where it happened.
+- HMAC key cutover with tolerance for legacy entries
 
-`protocol.py` (canonical encoding + hashing helpers) is bundled. Stdlib only (sqlite3), Python ≥3.11. Extracted from Kyoudai.
+`protocol.py` has the canonical encoding and hash helpers. Python 3.11+, standard library only. Extracted from Kyoudai.
 
 ## Quickstart
 
@@ -28,6 +28,10 @@ assert ok and checked == 1
 python3 -m pytest tests -q
 ```
 
+## How this was built
+
+I build with AI coding agents. A model drafts code; I review the result, fix what is broken, run the tests, and decide what ships. The public history is squashed because the repo was extracted from Kyoudai after it was working.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
